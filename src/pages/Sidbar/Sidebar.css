@@ -1,0 +1,240 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ============================================
+   Tokens — scoped to the sidebar
+   ============================================ */
+.sidebarr {
+  --ink: #24261f;
+  --ink-soft: #6b6f61;
+  --paper: #faf8f2;
+  --paper-raised: #ffffff;
+  --line: #e7e3d6;
+  --moss: linear-gradient(90deg, #6c5ce7, #8477ea);
+  --moss-dark: #1f331f;
+  --paprika: linear-gradient(90deg, #6c5ce7, #8477ea);
+  --paprika-dark: #b8431f;
+  --paprika-tint: #fdece4;
+
+  --font-display: "Poppins", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  width: 280px;
+  padding: 28px 20px 24px;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  font-family: var(--font-body);
+  color: var(--ink);
+  box-sizing: border-box;
+  position: sticky;
+  top: 140px; /* Header = 80px + margin */
+  align-self: flex-start;
+}
+
+.sidebarr * {
+  box-sizing: border-box;
+}
+
+.sidebarr h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ============================================
+   Category list
+   ============================================ */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.category-item:hover {
+  background: var(--paper-raised);
+  transform: translateX(2px);
+}
+
+.category-item .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.category-item .left svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  color: var(--ink-soft);
+  transition: color 0.15s ease;
+}
+
+.category-item .count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 2px 9px;
+  min-width: 26px;
+  text-align: center;
+}
+
+/* Active state — a small "punched" dot instead of a generic pill,
+   nodding to a stamped order ticket */
+.category-item.active {
+  background: var(--moss);
+  box-shadow: 0 4px 10px -4px rgba(31, 51, 31, 0.55);
+}
+
+.category-item.active .left,
+.category-item.active .left svg {
+  color: #fff;
+}
+
+.category-item.active .count {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: transparent;
+  color: #fff;
+}
+
+.category-item.active:hover {
+  transform: none;
+}
+
+.category-item:focus-visible,
+.category-item.active:focus-visible {
+  outline: 2px solid var(--paprika);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Promo card — signature element: styled like a
+   torn order ticket, scalloped edge + dashed tear line
+   ============================================ */
+.promo-card {
+  position: relative;
+  padding: 22px 20px 24px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, var(--moss) 0%, var(--moss-dark) 100%);
+  color: orange;
+  overflow: hidden;
+}
+
+/* scalloped bottom edge, like a receipt tear */
+.promo-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: radial-gradient(
+    circle at 8px 0,
+    var(--paper) 6px,
+    transparent 6.5px
+  );
+  background-size: 16px 12px;
+  background-repeat: repeat-x;
+}
+
+.promo-card small {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paprika);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.promo-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.promo-card p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: black;
+}
+
+.promo-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  justify-content: center;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--paprika);
+  color: black;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.promo-card button:hover {
+  background: var(--paprika-dark);
+}
+
+.promo-card button:active {
+  transform: scale(0.98);
+}
+
+.promo-card button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 900px) {
+  .sidebarr {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-item,
+  .promo-card button {
+    transition: none;
+  }
+}

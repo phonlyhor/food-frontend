@@ -1,0 +1,281 @@
+.menu {
+  padding: 32px 0;
+}
+
+.menu-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.menu-title h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.menu-title p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #9a9a9a;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.menu-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.menu-card .image-wrap {
+  position: relative;
+}
+
+.menu-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-card .favorite-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4d4d4;
+  cursor: pointer;
+}
+
+.menu-card .favorite-btn.active {
+  color: #f5730a;
+}
+
+.menu-info {
+  padding: 14px 16px 16px;
+}
+
+.menu-info h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.menu-info .variant {
+  margin: 2px 0 8px;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+.menu-info .rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.menu-info .price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5730a;
+}
+
+.menu-info .out-of-stock {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0463d;
+  background: #fdeceb;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.variant-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.variant-chip {
+  border: 1px solid #eee;
+  background: #fff;
+  color: #6b6b6b;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.variant-chip.active {
+  border-color: #f5730a;
+  background: #fdece0;
+  color: #f5730a;
+}
+
+.add-to-cart:disabled {
+  background: #e0e0e0;
+  cursor: not-allowed;
+}
+
+.add-to-cart:disabled:hover {
+  background: #e0e0e0;
+}
+
+.menu-info .cart-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  width: 28px;
+  height: 32px;
+  border: none;
+  background: #fff;
+  color: #4b4b4b;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.qty-stepper button:hover {
+  background: #f6f6f6;
+}
+
+.qty-stepper span {
+  width: 24px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-to-cart {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(90deg, #6c5ce7, #8477ea);
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-to-cart:hover {
+  background: linear-gradient(90deg, #6c5ce7, #8477ea);
+}
+
+.state-msg {
+  font-size: 13px;
+  color: #9a9a9a;
+  padding: 20px 0;
+}
+
+.state-msg--error {
+  color: #e0463d;
+}
+
+@media (max-width: 1100px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== PROMOTION STYLES ==================== */
+
+.promotion-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+  z-index: 10;
+  animation: pulse 2s infinite;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 1rem;
+  margin-right: 8px;
+}
+
+.discounted-price {
+  color: #ff4757;
+  font-weight: bold;
+  font-size: 1.15rem;
+}
+
+/* Optional: Make price row look better */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}

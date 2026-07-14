@@ -1,0 +1,12 @@
+.home {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+  padding: 25px;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}

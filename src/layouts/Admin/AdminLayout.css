@@ -1,0 +1,74 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-content {
+  padding: 20px;
+  background: #f5f5f5;
+  flex: 1;
+}
+/* នៅពេល Modal បើក Class នេះនឹងរត់ទៅចាក់សោ body និង html មិនឱ្យអូសបាន */
+/* ==========================================================================
+   Admin Layout Framework (Isolated Scrolling System)
+   ========================================================================== */
+
+.admin-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* ចាក់សោមិនឱ្យទំព័រធំទាំងមូល scroll ឡើយ */
+  background-color: #f8fafc;
+}
+
+/* Sidebar context lock */
+.admin-layout > :first-child {
+  height: 100vh;
+  overflow-y: auto; /* អនុញ្ញាតឱ្យ scroll តែនៅខាងក្នុង Sidebar ខ្លួនឯងប៉ុណ្ណោះ */
+  flex-shrink: 0;
+}
+
+/* ផ្នែកខាងស្តាំ (Header + Content) */
+.admin-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden; /* បង្កកផ្នែកខាងស្តាំមិនឱ្យ scroll ផ្តេសផ្តាស */
+}
+
+/* Header lock */
+.admin-main > :first-child {
+  flex-shrink: 0; /* ការពារកុំឱ្យ Header ត្រូវរួមតូច ឬរុញបាត់ */
+}
+
+/* 核心ចំណុចគន្លឹះ៖ ផ្ទៃខ្លឹមសារខាងក្នុង Outlet */
+.admin-content {
+  flex-grow: 1;
+  overflow-y: auto; /* បើកឱ្យ scroll តែខ្លឹមសារទំព័រ ឬ Outlet ប៉ុណ្ណោះ */
+  padding: 0; /* ទុកកន្លែងទំនេរឱ្យ Modal Overlay រត់ពេញអេក្រង់ */
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   បច្ចេកទេសចាក់សោ នៅពេលមានការបើក Modal នៅក្នុង Outlet
+   ========================================================================== */
+
+/* ពេលមាន .modal-overlay បង្ហាញខ្លួននៅក្នុង .admin-content 
+   វានឹងបិទការ scroll របស់ទំព័រខាងក្រោយភ្លាមៗ */
+.admin-content:has(.modal-overlay) {
+  overflow: hidden !important; /* បង្កកទំព័រខាងក្រោយ (Products List) មិនឱ្យរើកាយ */
+}

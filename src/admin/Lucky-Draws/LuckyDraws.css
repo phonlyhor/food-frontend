@@ -1,0 +1,102 @@
+.spin-prizes-container {
+  padding: 24px;
+}
+
+.chance-summary {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.chance-summary.ok {
+  background: #eafaf1;
+  color: #1e8449;
+}
+
+.chance-summary.under {
+  background: #fff8e6;
+  color: #b7791f;
+}
+
+.chance-summary.over {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.hint {
+  font-weight: 400;
+  font-size: 12px;
+  color: #888;
+}
+
+.quantity-empty {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.spin-prizes-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.spin-prizes-table th,
+.spin-prizes-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+/* Tabs and Header updates */
+.header-title-tabs-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lucky-admin-tabs {
+  display: flex;
+  gap: 10px;
+  background: #f1f3f5;
+  padding: 4px;
+  border-radius: 8px;
+  align-self: flex-start;
+}
+
+.tab-btn {
+  border: none;
+  background: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  color: #333;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.capitalize-text {
+  text-transform: capitalize;
+}
+
+.admin-prize-code-val {
+  background: #fff9e6;
+  border: 1px solid #ffe699;
+  color: #b38600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: monospace;
+  font-weight: bold;
+}
+
