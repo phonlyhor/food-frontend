@@ -26,7 +26,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://127.0.0.1:8000/api/login", formData);
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/login`, formData);
 
       // Store under a dedicated key so admin/customer tokens never collide
       localStorage.setItem("admin_token", res.data.token);
