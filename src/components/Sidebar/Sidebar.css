@@ -114,22 +114,44 @@
 /* Responsive collapse for smaller screens */
 @media (max-width: 768px) {
   .sidebar {
-    width: 70px;
-    padding: 16px 8px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    padding: 24px 16px;
   }
 
-  .sidebar h1,
-  .sidebar ul li a span,
-  .logout-button span {
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
     display: none;
   }
 
-  .sidebar ul li a {
-    justify-content: center;
-    padding: 12px;
+  .sidebar-overlay.show {
+    display: block;
   }
 
-  .logout-button {
-    padding: 12px;
+  /* Reset visibility from previous rules if they were hidden */
+  .sidebar h1,
+  .sidebar ul li a span,
+  .logout-button span {
+    display: inline;
+  }
+  
+  .sidebar h1 {
+    display: block;
   }
 }

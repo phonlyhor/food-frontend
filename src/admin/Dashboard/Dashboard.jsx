@@ -93,7 +93,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card-content">
             <span className="stat-label">Total Orders</span>
-            <h2 className="stat-value">{stats?.total_orders.toLocaleString()}</h2>
+            <h2 className="stat-value">{(stats?.total_orders || 0).toLocaleString()}</h2>
             <span className="stat-sub">Across all customer logs</span>
           </div>
         </div>
@@ -104,7 +104,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card-content">
             <span className="stat-label">Total Revenue</span>
-            <h2 className="stat-value">${stats?.total_revenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h2>
+            <h2 className="stat-value">${(stats?.total_revenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h2>
             <span className="stat-sub">From completed orders</span>
           </div>
         </div>
@@ -115,7 +115,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card-content">
             <span className="stat-label">Registered Customers</span>
-            <h2 className="stat-value">{stats?.total_customers.toLocaleString()}</h2>
+            <h2 className="stat-value">{(stats?.total_customers || 0).toLocaleString()}</h2>
             <span className="stat-sub">Excludes administrators</span>
           </div>
         </div>

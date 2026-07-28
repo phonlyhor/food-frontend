@@ -35,7 +35,7 @@ const links = [
   { to: "/admin/dashboard/customers", icon: faUsers, label: "Customers" },
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen, setIsSidebarOpen }) => {
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -56,16 +56,24 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="sidebar">
-      <h1>Admin Dashboard</h1>
+    <>
+      <div 
+        className={`sidebar-overlay ${isOpen ? 'show' : ''}`} 
+        onClick={() => setIsSidebarOpen(false)}
+      ></div>
+      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+        <div className="sidebar-header">
+          <h1>Admin Dashboard</h1>
+        </div>
 
-      <ul>
+        <ul>
         {links.map(({ to, icon, label }) => (
           <li key={to}>
             <NavLink
               to={to}
               end={to === "/admin/dashboard"}
               className={({ isActive }) => (isActive ? "active" : "")}
+              onClick={() => setIsSidebarOpen(false)}
             >
               <FontAwesomeIcon icon={icon} /> <span>{label}</span>
             </NavLink>
@@ -77,6 +85,7 @@ const Sidebar = () => {
         <FontAwesomeIcon icon={faSignOutAlt} /> <span>Logout</span>
       </button>
     </aside>
+    </>
   );
 };
 

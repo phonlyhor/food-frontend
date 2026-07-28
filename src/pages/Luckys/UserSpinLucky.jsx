@@ -48,7 +48,7 @@ const UserSpinLucky = () => {
   const [result, setResult] = useState(null);
   const [history, setHistory] = useState([]);
   const [showHistory, setShowHistory] = useState(false);
-  
+
   const [user, setUser] = useState(null);
   const [spinsLeft, setSpinsLeft] = useState(0);
 
@@ -157,7 +157,7 @@ const UserSpinLucky = () => {
             const prodRes = await Api.get("/products");
             const allProducts = Array.isArray(prodRes.data) ? prodRes.data : prodRes.data.data || [];
             const matchedProduct = allProducts.find(p => p.id.toString() === prize.prize_value.toString());
-            
+
             if (matchedProduct) {
               const variantId = matchedProduct.product_variants?.[0]?.id || matchedProduct.productVariants?.[0]?.id || null;
               addToCart({
@@ -228,7 +228,7 @@ const UserSpinLucky = () => {
           ) : (
             <div className="casino-wheel-wrapper">
               <div className="wheel-glow-ring"></div>
-              
+
               {/* Golden Outer Rim */}
               <div className="casino-wheel-outer-rim">
                 {/* Flashing Dots */}
@@ -261,7 +261,7 @@ const UserSpinLucky = () => {
                 {prizes.map((prize, i) => {
                   const angle = i * segmentAngle;
                   const color = SEGMENT_COLORS[i % SEGMENT_COLORS.length];
-                  
+
                   // Compute dynamic divider lines
                   return (
                     <div
@@ -273,8 +273,8 @@ const UserSpinLucky = () => {
                         background: color,
                       }}
                     >
-                      <div 
-                        className="segment-text-label" 
+                      <div
+                        className="segment-text-label"
                         style={{ transform: `rotate(${segmentAngle / 2}deg)` }}
                       >
                         <FaStar className="segment-star-decor" />
@@ -368,7 +368,7 @@ const UserSpinLucky = () => {
           <div className="celebration-modal" onClick={(e) => e.stopPropagation()}>
             <div className="winner-sparkles"></div>
             <h3>{result.won ? "CONGRATULATIONS!" : "SO CLOSE!"}</h3>
-            
+
             <div className="winner-prize-display">
               <div className="trophy-badge-container">
                 <FaTrophy className="modal-trophy-icon animate-bounce" />
@@ -379,7 +379,7 @@ const UserSpinLucky = () => {
                 <h2 className="prize-title no-win">Try Again Next Time!</h2>
               )}
             </div>
-            
+
             {result.won && result.prize?.prize_type === 'coupon' && result.prize?.prize_value && (
               <div className="winner-coupon-box">
                 <p className="coupon-box-title">VOUCHER CODE</p>
@@ -422,17 +422,17 @@ const UserSpinLucky = () => {
                         <tr key={h.id}>
                           <td>{new Date(h.spun_at || h.created_at).toLocaleString()}</td>
                           <td>
-                             <div className="history-prize-tag-container">
-                               <span className={`history-prize-tag ${h.spin_prize?.prize_type === 'none' ? "no-win" : "win"}`}>
-                                 {h.spin_prize ? h.spin_prize.name : "Better luck next time!"}
-                               </span>
-                               {h.spin_prize?.prize_type === 'coupon' && h.spin_prize?.prize_value && (
-                                 <span className="history-coupon-code-badge">
-                                   Code: <strong>{h.spin_prize.prize_value}</strong>
-                                 </span>
-                               )}
-                             </div>
-                           </td>
+                            <div className="history-prize-tag-container">
+                              <span className={`history-prize-tag ${h.spin_prize?.prize_type === 'none' ? "no-win" : "win"}`}>
+                                {h.spin_prize ? h.spin_prize.name : "Better luck next time!"}
+                              </span>
+                              {h.spin_prize?.prize_type === 'coupon' && h.spin_prize?.prize_value && (
+                                <span className="history-coupon-code-badge">
+                                  Code: <strong>{h.spin_prize.prize_value}</strong>
+                                </span>
+                              )}
+                            </div>
+                          </td>
                         </tr>
                       ))}
                     </tbody>

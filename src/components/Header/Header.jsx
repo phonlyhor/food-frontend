@@ -10,7 +10,7 @@ import {
 import userAvatar from "../../Image/5864.png"; // bind the image to a variable
 import "./Header.css";
 
-const Header = () => {
+const Header = ({ toggleSidebar }) => {
   const [currentDateTime, setCurrentDateTime] = useState(new Date());
 
   useEffect(() => {
@@ -30,7 +30,9 @@ const Header = () => {
   return (
     <header className="header-dashboard">
       <div className="header-left">
-        <FontAwesomeIcon icon={faBars} />
+        <button className="sidebar-toggle-btn" onClick={toggleSidebar}>
+          <FontAwesomeIcon icon={faBars} />
+        </button>
         <div className="title-group">
           <h1>Dashboard</h1>
           <span className="breadcrumb">Home {">"} Dashboard</span>

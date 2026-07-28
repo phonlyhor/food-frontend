@@ -17,6 +17,7 @@ import {
   FaClipboardList,
   FaSignOutAlt,
   FaCog,
+  FaBars,
 } from "react-icons/fa";
 
 import Api from "../../services/Api";
@@ -62,6 +63,7 @@ const CustomerLayout = () => {
   const [cartCount, setCartCount] = useState(0);
   const [spinCount, setSpinCount] = useState(0);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const fetchFavoriteCount = useCallback(async () => {
     const token = localStorage.getItem("token");
@@ -144,9 +146,10 @@ const CustomerLayout = () => {
     refreshCartCount();
   }, [location.pathname, refreshCartCount]);
 
-  // Close the dropdown whenever the route changes
+  // Close the dropdown and mobile menu whenever the route changes
   useEffect(() => {
     setShowUserMenu(false);
+    setIsMobileMenuOpen(false);
   }, [location.pathname]);
 
   // Close the dropdown when clicking anywhere outside it
@@ -269,34 +272,41 @@ const CustomerLayout = () => {
           <input type="text" placeholder="Search food, drinks, desserts..." />
         </div>
 
-        <nav className="navbar">
-          <NavLink to="/" end>
+        <button 
+          className="mobile-menu-toggle" 
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+
+        <nav className={`navbar ${isMobileMenuOpen ? 'open' : ''}`}>
+          <NavLink to="/" end onClick={() => setIsMobileMenuOpen(false)}>
             <FaHome />
             <span>Home</span>
           </NavLink>
-          <NavLink to="/promotion">
+          <NavLink to="/promotion" onClick={() => setIsMobileMenuOpen(false)}>
             <FaTags />
             <span>Promotion</span>
           </NavLink>
-          <NavLink to="/product">
+          <NavLink to="/product" onClick={() => setIsMobileMenuOpen(false)}>
             <FaTags />
             <span>Products</span>
           </NavLink>
-          <NavLink to="/favorite" className="nav-favorite-link">
+          <NavLink to="/favorite" className="nav-favorite-link" onClick={() => setIsMobileMenuOpen(false)}>
             <FaHeart />
             <span>Favorite</span>
             {favoriteCount > 0 && (
               <span className="favorite-count-badge">{favoriteCount}</span>
             )}
           </NavLink>
-          <NavLink to="/lucky-draws" className="nav-lucky-link">
+          <NavLink to="/lucky-draws" className="nav-lucky-link" onClick={() => setIsMobileMenuOpen(false)}>
             <FaGift />
             <span>Lucky Draws</span>
             {spinCount > 0 && (
               <span className="lucky-count-badge">{spinCount}</span>
             )}
           </NavLink>
-          <NavLink to="/cart" className="nav-cart-link">
+          <NavLink to="/cart" className="nav-cart-link" onClick={() => setIsMobileMenuOpen(false)}>
             <FaShoppingCart />
             <span>Cart</span>
             {cartCount > 0 && (
@@ -397,7 +407,7 @@ const CustomerLayout = () => {
               )}
             </div>
           ) : (
-            <NavLink to="/customer/login">
+            <NavLink to="/customer/login" onClick={() => setIsMobileMenuOpen(false)}>
               <FaUser />
               <span>Login</span>
             </NavLink>
