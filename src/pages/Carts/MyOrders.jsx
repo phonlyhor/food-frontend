@@ -4,7 +4,7 @@ import { FaShoppingBag, FaCalendarAlt, FaMapMarkerAlt, FaPhoneAlt, FaChevronDown
 import Api from "../../services/Api";
 import "./MyOrders.css";
 
-const BASE_URL = "http://localhost:8000/storage/";
+const BASE_URL = import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "/storage/");
 const FALLBACK_IMAGE = "/images/placeholder.png";
 
 const resolveImageSrc = (image) => {

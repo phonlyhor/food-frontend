@@ -2,7 +2,7 @@ import { memo, useState, useEffect } from "react";
 import Api from "../../services/Api"; // 👈 ពិនិត្យមើល Path ឱ្យត្រឹមត្រូវ
 import "./Banner.css";
 
-const BASE_URL = "http://localhost:8000/storage/"; // Adjust this to match your Laravel storage path
+const BASE_URL = import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "/storage/"); // Adjust this to match your Laravel storage path
 
 const Banner = () => {
   const [banners, setBanners] = useState([]);

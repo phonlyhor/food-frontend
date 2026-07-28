@@ -5,7 +5,7 @@ import { FaHeart, FaShoppingCart } from "react-icons/fa";
 import api from "../../services/Api";
 import { addToCart } from "../../utils/cart";
 
-const BASE_URL = "http://localhost:8000/storage/";
+const BASE_URL = import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "/storage/");
 const FALLBACK_IMAGE = "/images/placeholder.png";
 
 const unwrap = (payload, key) =>

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const baseConfig = {
-  baseURL: "http://localhost:8000/api", // Laravel API
+  baseURL: import.meta.env.VITE_API_URL, // Laravel API
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
